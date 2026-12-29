@@ -1,0 +1,416 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+/* ============================================================
+   PathForge AI — Neumorphism (Soft UI) Design System
+   Off-white extruded surfaces · dual soft shadows · Inter/Outfit
+   ============================================================ */
+
+:root {
+  /* Base surface — everything is "carved" from this one material */
+  --background: #e0e5ec;
+  --background-elevated: #e4e9f0;
+  --surface: #e0e5ec;
+  --surface-hover: #e6ebf2;
+
+  /* Text — dark enough for WCAG AA on #e0e5ec */
+  --foreground: #2f3a52;
+  --muted-foreground: #64708a;
+  --muted: #aab4c5;
+
+  /* Accent — deep teal (readable on light surfaces) */
+  --accent: #0d9488;
+  --accent-strong: #0f766e;
+  --accent-soft: rgba(13, 148, 136, 0.14);
+  --accent-glow: rgba(13, 148, 136, 0.25);
+
+  /* Warm accent — amber (milestones, achievements) */
+  --accent-warm: #b45309;
+  --accent-warm-soft: rgba(180, 83, 9, 0.12);
+
+  /* Status — darkened for contrast on light background */
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.12);
+  --warning: #b45309;
+  --warning-soft: rgba(180, 83, 9, 0.12);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.10);
+  --info: #1d4ed8;
+  --info-soft: rgba(29, 78, 216, 0.10);
+
+  /* Neumorphic dual shadows */
+  --neu-dark: #a3b1c6;
+  --neu-light: #ffffff;
+  --shadow-out: 9px 9px 18px var(--neu-dark), -9px -9px 18px var(--neu-light);
+  --shadow-out-sm: 5px 5px 10px var(--neu-dark), -5px -5px 10px var(--neu-light);
+  --shadow-out-lg: 14px 14px 28px var(--neu-dark), -14px -14px 28px var(--neu-light);
+  --shadow-in: inset 6px 6px 12px var(--neu-dark), inset -6px -6px 12px var(--neu-light);
+  --shadow-in-sm: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light);
+
+  /* Legacy variables kept for compatibility (re-pointed to light palette) */
+  --border: #cbd5e1;
+  --border-light: #d8e0ea;
+
+  /* Radius scale — pill inputs 24px · cards 20px · buttons 14px · badges 999px */
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-display: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+
+/* Removed unlayered universal reset that was breaking Tailwind's utility layers */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ============================================================
+   Typography
+   ============================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+h1 { font-size: 2.75rem; letter-spacing: -0.03em; }
+h2 { font-size: 1.875rem; }
+h3 { font-size: 1.375rem; }
+h4 { font-size: 1.125rem; }
+
+/* ============================================================
+   Neumorphic Surfaces
+   ============================================================ */
+
+/* Raised card — extruded from the background */
+.neu-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-out);
+  border: none;
+  transition: all 0.3s ease-in-out;
+}
+
+.neu-card:hover {
+  box-shadow: var(--shadow-out-lg);
+}
+
+/* Small raised surface (icons chips, stat tiles) */
+.neu-raised-sm {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-out-sm);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Pressed-in surface — inputs, tracks, wells, list items */
+.neu-inset {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-in-sm);
+  border: none;
+  transition: all 0.3s ease-in-out;
+}
+
+.neu-inset-deep {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-in);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Pill-shaped inset input (search bars, chat input) */
+.neu-pill {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-in-sm);
+  border: none;
+  color: var(--foreground);
+  outline: none;
+  transition: all 0.3s ease-in-out;
+}
+
+.neu-pill::placeholder {
+  color: var(--muted);
+}
+
+.neu-pill:focus,
+.neu-pill:focus-within {
+  box-shadow: var(--shadow-in-sm), 0 0 0 3px var(--accent-soft);
+}
+
+/* Raised button — presses INTO the surface on click */
+.neu-btn {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-out-sm);
+  border: none;
+  color: var(--foreground);
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+.neu-btn:hover:not(:disabled) {
+  box-shadow: var(--shadow-out);
+  transform: translateY(-1px);
+}
+
+.neu-btn:active:not(:disabled),
+.neu-btn.neu-pressed {
+  box-shadow: var(--shadow-in-sm);
+  transform: translateY(0);
+}
+
+.neu-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Circular neumorphic node (timeline dots, icon buttons) */
+.neu-circle {
+  background: var(--surface);
+  border-radius: 50%;
+  box-shadow: var(--shadow-out-sm);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Selected card — pressed in with an accent ring */
+.card-selected {
+  box-shadow: var(--shadow-in-sm), 0 0 0 2.5px var(--accent) !important;
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes progress-fill {
+  from { width: 0%; }
+}
+
+@keyframes node-reveal {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: var(--shadow-out-sm), 0 0 0 0 var(--accent-glow); }
+  50% { box-shadow: var(--shadow-out-sm), 0 0 0 8px rgba(13, 148, 136, 0); }
+}
+
+@keyframes typing-dot {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-rise { animation: fade-rise 0.6s ease-in-out both; }
+.animate-fade-rise-d1 { animation: fade-rise 0.6s ease-in-out 0.1s both; }
+.animate-fade-rise-d2 { animation: fade-rise 0.6s ease-in-out 0.2s both; }
+.animate-fade-rise-d3 { animation: fade-rise 0.6s ease-in-out 0.3s both; }
+.animate-fade-rise-d4 { animation: fade-rise 0.6s ease-in-out 0.4s both; }
+.animate-fade-in { animation: fade-in 0.3s ease-in-out both; }
+.animate-slide-right { animation: slide-in-right 0.4s ease-in-out both; }
+.animate-slide-left { animation: slide-in-left 0.4s ease-in-out both; }
+.animate-slide-up { animation: slide-up 0.4s ease-in-out both; }
+.animate-node-reveal { animation: node-reveal 0.5s ease-in-out both; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* Staggered children — 50ms steps */
+.stagger-children > * {
+  animation: fade-rise 0.5s ease-in-out both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.35s; }
+.stagger-children > *:nth-child(9) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(10) { animation-delay: 0.45s; }
+
+/* ============================================================
+   Scrollbar
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neu-dark);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8f9fb8;
+}
+
+/* ============================================================
+   Utility Classes
+   ============================================================ */
+
+.text-display { font-family: var(--font-display); }
+.text-body { font-family: var(--font-body); }
+.text-accent { color: var(--accent-strong); }
+.text-muted { color: var(--muted-foreground); }
+.text-warm { color: var(--accent-warm); }
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+.text-danger { color: var(--danger); }
+
+.bg-surface { background: var(--surface); }
+.bg-elevated { background: var(--background-elevated); }
+.border-subtle { border-color: var(--border); }
+
+/* Focus states */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Range input — neumorphic slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-in-sm);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-out-sm);
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+/* Checkbox accent */
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   Responsive helpers
+   ============================================================ */
+
+.container-app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+  .container-app { padding: 0 1rem; }
+}
+
+.mobile-nav {
+  margin: 0;
+  width: min(19rem, 88vw);
+  max-height: 100dvh;
+  height: 100dvh;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+  background: var(--surface);
+  color: var(--foreground);
+  border: 0;
+  overscroll-behavior: contain;
+}
+.mobile-nav::backdrop { background: rgb(20 31 53 / 38%); }
+.page-body { scroll-padding-block: 1rem; overscroll-behavior-y: contain; }
+.page-body > :where(:not([class*="max-w-"])) { max-width: 90rem; margin-inline: auto; }
+.page-body .grid > *, .onboarding .grid > * { min-width: 0; }
+.page-body, .onboarding { overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+  .page-body { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .neu-card[style] { padding: 1.125rem !important; }
+  .onboarding .flex > input, .page-body .flex > input { min-width: 0; }
+  input:not([type=range]), select, textarea { font-size: 16px !important; }
+  .onboarding button, .page-body .neu-btn { min-height: 44px; }
+  .onboarding h1 { font-size: clamp(2rem, 9vw, 2.5rem); letter-spacing: -.04em !important; }
+  .page-body .flex.justify-between { flex-wrap: wrap; gap: .625rem; }
+  .page-body .grid { row-gap: 1rem; }
+  .chat-prompts { overflow-x: auto; }
+  .chat-prompts button { flex: none; white-space: nowrap; }
+}
+
